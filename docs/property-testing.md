@@ -1,3 +1,8 @@
+---
+title: "Property testing a document database with Hypothesis"
+description: "How PyDocDB uses property-based tests to check that find gives exactly the documents a plain Python filter would, with or without an index."
+---
+
 # Property Testing (Every Card Is Where the Index Says)
 
 ## The Filing Cabinet Inspector

@@ -1,6 +1,8 @@
 # PyDocDB
 
-An educational document store (like MongoDB) built from scratch in Python. Part of the **PyLearn** platform for kids aged 12+.
+Build your own document database in Python, like a tiny MongoDB: collections, a query language, indexes and aggregation.
+
+Part of the [From scratch in Python](https://robcox2910.github.io/) series.
 
 PyDocDB stores JSON-like documents without requiring a fixed schema -- each document can have different fields, just like how every index card in a filing cabinet can have different information on it.
 
@@ -20,7 +22,7 @@ PyDocDB stores JSON-like documents without requiring a fixed schema -- each docu
 ```python
 from pydocdb import Collection, save_collection, load_collection, aggregate
 
-# Create a collection (like labeling a new folder in a filing cabinet)
+# Create a collection (like labelling a new folder in a filing cabinet)
 students = Collection("students")
 
 # Insert documents (like filing index cards)

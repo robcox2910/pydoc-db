@@ -1,3 +1,8 @@
+---
+title: "Nested fields and dot notation in a document database"
+description: "How dot notation like address.city reaches inside documents that hold other documents, in queries and lookups."
+---
+
 # Nested Field Access (Dot Notation)
 
 ## The Address Inside an Envelope Analogy
@@ -67,7 +72,13 @@ doc = Document({
     }
 })
 
-doc.get_nested("school.address.city")  # "London"
+print(doc.get_nested("school.address.city"))
+```
+
+Output:
+
+```
+London
 ```
 
 ### Missing Fields
@@ -75,10 +86,17 @@ doc.get_nested("school.address.city")  # "London"
 If any part of the path doesn't exist, you get `None` back (no errors!):
 
 ```python
+# Carrying on from above
 doc = Document({"name": "Alice"})
-doc.get_nested("address.city")  # None (address doesn't exist)
+print(doc.get_nested("address.city"))  # address doesn't exist
 ```
 
-## Next Up
+Output:
+
+```
+None
+```
+
+## What's Next
 
 Head to [Projection](projection.md) to choose which fields you get back.

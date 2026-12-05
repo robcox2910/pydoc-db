@@ -167,11 +167,13 @@ def matches(doc, query):
 Now `find` is one line: keep every document that matches. With no query
 at all you get every document back. Add it to the class:
 
+<!-- fmt:off -->
 ```python
     def find(self, query=None):
         """Return every document that matches the query (all of them if there's none)."""
         return [doc for doc in self.documents if matches(doc, query or {})]
 ```
+<!-- fmt:on -->
 
 Ask some questions:
 
@@ -199,6 +201,7 @@ Fields that are already there get the new value, and new fields are
 added. `update` tells you how many cards it changed, so you can see
 whether the query found anything:
 
+<!-- fmt:off -->
 ```python
     def update(self, query, changes):
         """Copy the changes into every matching document and return how many changed."""
@@ -207,6 +210,7 @@ whether the query found anything:
             doc.update(changes)
         return len(found)
 ```
+<!-- fmt:on -->
 
 This works because `find` hands back the very same dictionaries that sit
 in the collection, so changing one changes the card in the folder. Give
@@ -239,6 +243,7 @@ read your cards.
 cards are numbered with no gaps, and the next number is one more than the
 number of cards. Add both methods to the class:
 
+<!-- fmt:off -->
 ```python
     def save(self, path):
         """Write every document to a file, one line of JSON each."""
@@ -252,6 +257,7 @@ number of cards. Add both methods to the class:
             self.documents = [json.loads(line) for line in file]
         self.next_id = len(self.documents) + 1
 ```
+<!-- fmt:on -->
 
 Save the folder, load it into a brand-new collection, and check that
 nothing went missing:

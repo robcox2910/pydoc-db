@@ -1,8 +1,13 @@
+---
+title: "Saving a document database to a JSON file"
+description: "How PyDocDB saves a collection to JSON and loads it back, and how it saves safely so a crash never leaves half a file."
+---
+
 # Persistence
 
 ## Saving Your Work
 
-Imagine you've spent hours organizing your trading card collection into perfect piles on your desk. When you go to bed, you need to put everything in a box so it's safe. The next morning, you take everything back out and it's exactly how you left it.
+Imagine you've spent hours organising your trading card collection into perfect piles on your desk. When you go to bed, you need to put everything in a box so it's safe. The next morning, you take everything back out and it's exactly how you left it.
 
 That's what persistence does! Without it, all your documents disappear when your program stops running.
 
@@ -19,12 +24,14 @@ students.insert_one({"name": "Bob", "age": 13})
 save_collection(students, "students.json")
 ```
 
+This saves `students.json` in the folder you run it from.
+
 ## Loading a Collection
 
 ```python
 # Load it back later
 students = load_collection("students.json")
-print(len(students))  # 2 -- all your data is back!
+print(len(students))  # all your data is back!
 print(students.find({}, projection={"_id": 0}))
 ```
 
@@ -84,6 +91,6 @@ Databases like SQLite and PostgreSQL use a different safety net: a journal
 or write-ahead log, which lets them recover cleanly after a crash.
 The code lives in `atomic.py`.
 
-## Next Up
+## What's Next
 
 Head to [Aggregation](aggregation.md) to group and summarise your documents.

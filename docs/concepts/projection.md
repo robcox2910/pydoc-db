@@ -1,3 +1,8 @@
+---
+title: "Projection: choosing which fields come back"
+description: "How a projection includes or excludes fields from query results, and why one projection can't mix the two."
+---
+
 # Projection
 
 ## The "Reading Only the Headline" Analogy
@@ -87,6 +92,6 @@ already catches bad queries catches this too.
 2. An empty projection `{}` returns all fields
 3. `_id` is included by default in include mode
 
-## Next Up
+## What's Next
 
 Head to [Indexing](indexing.md) to make searches faster.

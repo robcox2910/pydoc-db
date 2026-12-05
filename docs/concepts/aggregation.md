@@ -1,3 +1,8 @@
+---
+title: "Aggregation pipelines: match, group, sort and count"
+description: "How an aggregation pipeline filters, groups, sorts, limits and counts documents, one stage after another."
+---
+
 # Aggregation
 
 ## The "Sorting and Counting Your Card Collection" Analogy
@@ -30,9 +35,19 @@ products.insert_many([
 result = aggregate(products.to_list(), [
     {"$match": {"category": "A"}}
 ])
+print([p["name"] for p in result])
 ```
 
-### $group -- Group and Summarize
+Output:
+
+```
+['Widget', 'Gadget']
+```
+
+`products.to_list()` hands the pipeline a list of every document in the
+collection.
+
+### $group -- Group and Summarise
 
 The examples below carry on with the `products` collection from above.
 
@@ -59,7 +74,9 @@ Output:
 this field in each document". `{"$sum": 1}` adds 1 for every document, so
 it counts them.
 
-Available accumulators: `$sum`, `$avg`, `$min`, `$max`
+An accumulator is a running total that `$group` keeps for each group as it
+reads the documents. The available accumulators are `$sum`, `$avg`, `$min`
+and `$max`.
 
 ### $sort -- Order Results
 
@@ -68,6 +85,13 @@ Available accumulators: `$sum`, `$avg`, `$min`, `$max`
 result = aggregate(products.to_list(), [
     {"$sort": {"price": -1}}  # -1 = descending, 1 = ascending
 ])
+print([p["name"] for p in result])
+```
+
+Output:
+
+```
+['Doohickey', 'Gadget', 'Widget']
 ```
 
 ### $limit -- Take Only N Results
@@ -78,6 +102,13 @@ result = aggregate(products.to_list(), [
     {"$sort": {"price": -1}},
     {"$limit": 2}
 ])
+print([p["name"] for p in result])
+```
+
+Output:
+
+```
+['Doohickey', 'Gadget']
 ```
 
 ### $count -- Count Documents
@@ -87,7 +118,13 @@ result = aggregate(products.to_list(), [
 result = aggregate(products.to_list(), [
     {"$count": "total_products"}
 ])
-# [{"total_products": 3}]
+print(result)
+```
+
+Output:
+
+```
+[{'total_products': 3}]
 ```
 
 ## Multi-Stage Pipelines
@@ -112,3 +149,10 @@ Output:
 
 The Widget (price 10) is filtered out in step 1, so group A only adds up
 the Gadget's 20.
+
+## What's Next
+
+That's the last concept page. Go back to the [home page](../index.md) for
+the full list, or try the [tutorial](../tutorial.md) and add a `$group`
+stage to the tiny document database you build there. To see how PyDocDB is
+tested, read [Property Testing](../property-testing.md).
