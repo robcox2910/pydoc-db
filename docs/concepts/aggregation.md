@@ -34,6 +34,8 @@ result = aggregate(products.to_list(), [
 
 ### $group -- Group and Summarize
 
+The examples below carry on with the `products` collection from above.
+
 ```python
 # Group by category and sum prices
 result = aggregate(products.to_list(), [
@@ -44,7 +46,18 @@ result = aggregate(products.to_list(), [
         "avg_price": {"$avg": "$price"},
     }}
 ])
+print(result)
 ```
+
+Output:
+
+```
+[{'_id': 'A', 'total_price': 30, 'count': 2, 'avg_price': 15.0}, {'_id': 'B', 'total_price': 30, 'count': 1, 'avg_price': 30.0}]
+```
+
+`"$category"` and `"$price"` start with a `$`, which means "the value of
+this field in each document". `{"$sum": 1}` adds 1 for every document, so
+it counts them.
 
 Available accumulators: `$sum`, `$avg`, `$min`, `$max`
 
@@ -88,4 +101,14 @@ result = aggregate(products.to_list(), [
     {"$sort": {"total": -1}},                  # Step 3: Sort by total, highest first
     {"$limit": 5},                             # Step 4: Only top 5
 ])
+print(result)
 ```
+
+Output:
+
+```
+[{'_id': 'B', 'total': 30}, {'_id': 'A', 'total': 20}]
+```
+
+The Widget (price 10) is filtered out in step 1, so group A only adds up
+the Gadget's 20.

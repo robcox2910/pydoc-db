@@ -27,6 +27,8 @@ students.insert_many([
 
 ### Read (Find)
 
+These examples carry on from the `students` collection made above.
+
 ```python
 # Find all documents
 all_students = students.find()
@@ -37,8 +39,8 @@ teens = students.find({"age": {"$gte": 13}})
 # Find just one
 alice = students.find_one({"name": "Alice"})
 
-# Find by ID
-doc = students.find_by_id("some-id-here")
+# Find by ID (find_one gave back a dictionary, with Alice's "_id" in it)
+doc = students.find_by_id(alice["_id"])
 ```
 
 ### Update
@@ -62,3 +64,8 @@ students.delete_one({"name": "Alice"})
 # Delete many documents
 students.delete_many({"graduated": True})
 ```
+
+## Next Up
+
+Head to the [Query Language](queries.md) to learn the ways you can say
+which documents you want.

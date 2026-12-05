@@ -53,10 +53,13 @@ loaded = load_collection("students.json")
 ## Installation
 
 ```bash
-uv add pydocdb
+pip install fromscratch-pydocdb
 ```
 
 ## Development
+
+These commands use [uv](https://docs.astral.sh/uv/getting-started/installation/),
+a tool that installs Python packages and runs projects.
 
 ```bash
 git clone https://github.com/robcox2910/pydoc-db.git

@@ -50,3 +50,42 @@ You can combine multiple operators on the same field:
 # Age between 13 and 19
 {"age": {"$gte": 13, "$lte": 19}}
 ```
+
+## Try It
+
+Here are some of these queries on a real collection. The projection
+`{"name": 1, "_id": 0}` asks for just the names (see
+[Projection](projection.md)).
+
+```python
+from pydocdb import Collection
+
+students = Collection("students")
+students.insert_many([
+    {"name": "Alice", "age": 14},
+    {"name": "Bob", "age": 13},
+    {"name": "Charlie", "age": 15},
+])
+
+teens_13_to_14 = students.find({"age": {"$gte": 13, "$lte": 14}}, projection={"name": 1, "_id": 0})
+print(teens_13_to_14)
+
+alice_or_bob = students.find({"$or": [{"name": "Alice"}, {"name": "Bob"}]}, projection={"name": 1, "_id": 0})
+print(alice_or_bob)
+
+not_bob = students.find({"$not": {"name": "Bob"}}, projection={"name": 1, "_id": 0})
+print(not_bob)
+```
+
+Output:
+
+```
+[{'name': 'Alice'}, {'name': 'Bob'}]
+[{'name': 'Alice'}, {'name': 'Bob'}]
+[{'name': 'Alice'}, {'name': 'Charlie'}]
+```
+
+## Next Up
+
+Head to [Nested Field Access](nested.md) to search inside documents that
+hold other documents.

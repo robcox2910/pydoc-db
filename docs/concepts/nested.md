@@ -24,15 +24,33 @@ You can access the city with `"address.city"` -- "look inside address, then get 
 ### In Queries
 
 ```python
+from pydocdb import Collection
+
+students = Collection("students")
+students.insert_many([
+    {"name": "Alice", "age": 14, "address": {"city": "Paris", "country": "France"}},
+    {"name": "Bob", "age": 13, "address": {"city": "Lyon", "country": "France"}},
+    {"name": "Chen", "age": 15, "address": {"city": "London", "country": "UK"}},
+])
+
 # Find everyone who lives in Paris
-students.find({"address.city": "Paris"})
+print(students.find({"address.city": "Paris"}, projection={"name": 1, "_id": 0}))
 
 # Find everyone in France with age > 13
-students.find({
-    "address.country": "France",
-    "age": {"$gt": 13}
-})
+print(students.find(
+    {"address.country": "France", "age": {"$gt": 13}},
+    projection={"name": 1, "_id": 0},
+))
 ```
+
+Output:
+
+```
+[{'name': 'Alice'}]
+[{'name': 'Alice'}]
+```
+
+Bob lives in France too, but he is 13, so the second search leaves him out.
 
 ### Deeply Nested Access
 
@@ -60,3 +78,7 @@ If any part of the path doesn't exist, you get `None` back (no errors!):
 doc = Document({"name": "Alice"})
 doc.get_nested("address.city")  # None (address doesn't exist)
 ```
+
+## Next Up
+
+Head to [Projection](projection.md) to choose which fields you get back.

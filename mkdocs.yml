@@ -51,14 +51,14 @@ markdown_extensions:
 nav:
   - Home: index.md
   - "Tutorial: Build Your Own": tutorial.md
-  - Aggregation: concepts/aggregation.md
-  - Collections: concepts/collections.md
   - Documents: concepts/documents.md
-  - Indexing: concepts/indexing.md
-  - Nested Field Access (Dot Notation): concepts/nested.md
-  - Persistence: concepts/persistence.md
-  - Projection: concepts/projection.md
+  - Collections: concepts/collections.md
   - Query Language: concepts/queries.md
+  - Nested Field Access (Dot Notation): concepts/nested.md
+  - Projection: concepts/projection.md
+  - Indexing: concepts/indexing.md
+  - Persistence: concepts/persistence.md
+  - Aggregation: concepts/aggregation.md
   - Property Testing: property-testing.md
   # series-nav:start
   - The series:
