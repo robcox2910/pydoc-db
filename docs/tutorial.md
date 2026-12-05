@@ -445,3 +445,13 @@ of them:
   total?".
 
 Or install PyDocDB and compare it with yours: `pip install fromscratch-pydocdb`.
+
+<!-- series:next-tutorial:start -->
+## What's Next
+
+Want to go deeper? The [PyDocDB docs](index.md) explain every idea from this tutorial in more detail and show what the full project can do.
+
+Next tutorial: [PyGraphDB](https://robcox2910.github.io/pygraphdb/tutorial/): you'll build a whiteboard of friends that finds the fewest handshakes between two people and suggests who to meet next.
+
+Or pick any other tutorial from the [Build It Yourself](https://robcox2910.github.io/tutorials/) page. Each one stands on its own, so you can start wherever you like.
+<!-- series:next-tutorial:end -->
