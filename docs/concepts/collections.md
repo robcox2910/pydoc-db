@@ -51,6 +51,8 @@ students.update_one({"name": "Alice"}, {"age": 15})
 students.update_many({"grade": "9th"}, {"year": 2024})
 ```
 
+PyDocDB takes the plain field values to change. MongoDB wraps them in an update operator instead, like `{"$set": {"age": 15}}`.
+
 ### Delete
 
 ```python

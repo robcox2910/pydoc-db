@@ -15,7 +15,9 @@ So we save like a careful student copying out their homework:
    (``Path.replace``). There is never a moment with no complete file: you
    see either the old version or the new one, never half of each.
 
-Real databases (SQLite, PostgreSQL, Redis) all use this same trick.
+Redis uses this same trick when it saves its snapshot files. Databases
+like SQLite and PostgreSQL use a different safety net: a journal or
+write-ahead log, which lets them recover cleanly after a crash.
 """
 
 import contextlib

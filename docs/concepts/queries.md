@@ -40,6 +40,8 @@ Writing `{"name": "Alice"}` is the same as `{"name": {"$eq": "Alice"}}`.
 {"$not": {"name": "Charlie"}}
 ```
 
+This top-level `$not` is PyDocDB's own shape. In MongoDB, `$not` goes inside a field's condition, like `{"age": {"$not": {"$gt": 13}}}`, and the top-level version is `$nor`, like `{"$nor": [{"name": "Charlie"}]}`.
+
 ## Combining Operators
 
 You can combine multiple operators on the same field:

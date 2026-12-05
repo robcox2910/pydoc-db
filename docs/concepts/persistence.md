@@ -52,5 +52,7 @@ So saving works like a careful student copying out their homework:
 3. **Swap** the fresh sheet in for the old one in a single instant step.
 
 At every moment there's a complete file: the old one or the new one, never
-half of each. Real databases like SQLite and PostgreSQL use the same trick.
+half of each. Redis uses the same trick when it saves its snapshot files.
+Databases like SQLite and PostgreSQL use a different safety net: a journal
+or write-ahead log, which lets them recover cleanly after a crash.
 The code lives in `atomic.py`.
