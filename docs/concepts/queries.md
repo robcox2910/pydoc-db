@@ -1,3 +1,8 @@
+---
+title: "A MongoDB-style query language in Python"
+description: "How query operators like $eq, $gt, $in, $and and $or describe the documents you want, explained with a librarian search."
+---
+
 # Query Language
 
 ## The Librarian Search Analogy
@@ -85,7 +90,7 @@ Output:
 [{'name': 'Alice'}, {'name': 'Charlie'}]
 ```
 
-## Next Up
+## What's Next
 
 Head to [Nested Field Access](nested.md) to search inside documents that
 hold other documents.

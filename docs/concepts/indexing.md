@@ -1,3 +1,8 @@
+---
+title: "How a document database index works"
+description: "How an index on a field lets equality searches jump straight to matching documents, explained with the index of a book."
+---
+
 # Indexing
 
 ## The Book Index Analogy
@@ -63,13 +68,21 @@ This carries on from the example above.
 
 ```python
 # List all indexes
-students.list_indexes()  # ["name"]
+print(students.list_indexes())
 
 # Remove an index
 students.drop_index("name")
+print(students.list_indexes())
 ```
 
-## Next Up
+Output:
+
+```
+['name']
+[]
+```
+
+## What's Next
 
 Head to [Persistence](persistence.md) to save a collection to disk and load
 it back.

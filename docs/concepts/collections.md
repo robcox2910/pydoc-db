@@ -1,8 +1,13 @@
+---
+title: "Collections: adding, finding and changing documents"
+description: "How a collection holds documents and supports create, read, update and delete (CRUD), explained with a folder in a filing cabinet."
+---
+
 # Collections
 
 ## The Folder in a Filing Cabinet Analogy
 
-A collection is like a **labeled folder** in a filing cabinet. The folder called "Students" holds all the student index cards. The folder called "Products" holds all the product cards. Each folder is independent -- adding a card to "Students" doesn't affect "Products."
+A collection is like a **labelled folder** in a filing cabinet. The folder called "Students" holds all the student index cards. The folder called "Products" holds all the product cards. Each folder is independent -- adding a card to "Students" doesn't affect "Products."
 
 ## CRUD Operations
 
@@ -41,6 +46,14 @@ alice = students.find_one({"name": "Alice"})
 
 # Find by ID (find_one gave back a dictionary, with Alice's "_id" in it)
 doc = students.find_by_id(alice["_id"])
+
+print(len(all_students), len(teens), doc["name"])
+```
+
+Output:
+
+```
+3 3 Alice
 ```
 
 ### Update
@@ -49,8 +62,16 @@ doc = students.find_by_id(alice["_id"])
 # Update one document
 students.update_one({"name": "Alice"}, {"age": 15})
 
-# Update many documents
-students.update_many({"grade": "9th"}, {"year": 2024})
+# Update many documents (here, everyone 15 or older)
+students.update_many({"age": {"$gte": 15}}, {"year": 10})
+
+print(students.find({}, projection={"_id": 0}))
+```
+
+Output:
+
+```
+[{'name': 'Alice', 'age': 15, 'year': 10}, {'name': 'Bob', 'age': 13}, {'name': 'Charlie', 'age': 15, 'year': 10}]
 ```
 
 PyDocDB takes the plain field values to change. MongoDB wraps them in an update operator instead, like `{"$set": {"age": 15}}`.
@@ -61,11 +82,19 @@ PyDocDB takes the plain field values to change. MongoDB wraps them in an update 
 # Delete one document
 students.delete_one({"name": "Alice"})
 
-# Delete many documents
-students.delete_many({"graduated": True})
+# Delete many documents (everyone with a year field)
+students.delete_many({"year": {"$exists": True}})
+
+print(students.find({}, projection={"_id": 0}))
 ```
 
-## Next Up
+Output:
+
+```
+[{'name': 'Bob', 'age': 13}]
+```
+
+## What's Next
 
 Head to the [Query Language](queries.md) to learn the ways you can say
 which documents you want.
