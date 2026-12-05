@@ -19,7 +19,7 @@ from pydocdb.errors import InvalidQueryError
 def op_eq(field_value: Any, query_value: Any) -> bool:
     """Check if a field equals the query value.
 
-    Like asking: "Is this book's color exactly 'red'?"
+    Like asking: "Is this book's colour exactly 'red'?"
 
     Args:
         field_value: The actual value from the document.
@@ -35,7 +35,7 @@ def op_eq(field_value: Any, query_value: Any) -> bool:
 def op_ne(field_value: Any, query_value: Any) -> bool:
     """Check if a field does NOT equal the query value.
 
-    Like asking: "Is this book's color anything OTHER than 'red'?"
+    Like asking: "Is this book's colour anything OTHER than 'red'?"
 
     Args:
         field_value: The actual value from the document.

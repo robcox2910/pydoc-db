@@ -1,8 +1,8 @@
 """Document module -- the building block of PyDocDB.
 
 Imagine an index card in a filing cabinet. Each card can have whatever
-information you want on it -- a person's name, their age, their favorite
-color, or even a drawing of their pet. Unlike a spreadsheet where every
+information you want on it -- a person's name, their age, their favourite
+colour, or even a drawing of their pet. Unlike a spreadsheet where every
 row must have the same columns, each index card can be totally different!
 
 A Document is like one of those index cards. It holds key-value pairs

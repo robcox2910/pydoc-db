@@ -54,7 +54,7 @@ class TestExclusion:
 
 
 class TestEmptyProjection:
-    """Test behavior with no projection."""
+    """Test behaviour with no projection."""
 
     def test_empty_returns_all(self) -> None:
         """Verify an empty projection returns all fields."""
