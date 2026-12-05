@@ -50,6 +50,7 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - "Tutorial: Build Your Own": tutorial.md
   - Aggregation: concepts/aggregation.md
   - Collections: concepts/collections.md
   - Documents: concepts/documents.md
