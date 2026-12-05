@@ -1,6 +1,6 @@
 """Persistence module -- save and load collections to disk.
 
-Imagine you've spent hours organizing your trading card collection
+Imagine you've spent hours organising your trading card collection
 into perfect piles on your desk. When you go to bed, you need to put
 everything in a box so it's safe. The next morning, you take everything
 back out and it's exactly how you left it.
@@ -24,7 +24,7 @@ from pydocdb.errors import DuplicateKeyError, PersistenceError
 def save_collection(collection: Collection, file_path: str | Path) -> None:
     """Save a collection to a JSON file on disk.
 
-    Like putting all your index cards into a labeled box and storing it
+    Like putting all your index cards into a labelled box and storing it
     on a shelf. The box (file) keeps everything safe even when the
     program isn't running.
 

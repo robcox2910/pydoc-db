@@ -21,7 +21,7 @@ version of what you're about to write.
 
 Make a new file called `tiny_docdb.py` and build it up as you go.
 
-## Step 1: A folder of index cards
+## Step 1: A Folder of Index Cards
 
 A document is just a Python dictionary, and it can hold other dictionaries
 inside it, like a card with a little box for the trainer's details. A
@@ -84,7 +84,7 @@ MongoDB stamps an `_id` on every document too. Its ids are called
 ObjectIds, and they start with a timestamp instead of coming from a
 counter.
 
-## Step 2: Follow a dotted path
+## Step 2: Follow a Dotted Path
 
 To ask which town a card's trainer lives in, you need to look inside
 `trainer` and then find `town`. Document databases write that as one
@@ -122,7 +122,7 @@ None
 None
 ```
 
-## Step 3: Ask with a query document
+## Step 3: Ask With a Query Document
 
 A query is a document too. Each key is a path to look at, and each value
 says what you want to find there. A plain value like `"Fire"` means
@@ -194,7 +194,7 @@ print(len(cards.find()))
 Vulpix is a Fire card, but its power is exactly 50, so it fails the
 "greater than 50" test.
 
-## Step 4: Change your cards
+## Step 4: Change Your Cards
 
 To update, find the matching cards and copy the changes into each one.
 Fields that are already there get the new value, and new fields are
@@ -230,7 +230,7 @@ In MongoDB you'd wrap the changes in `$set`, as in
 `{"$set": {"badge": "Boulder"}}`. Your version sets top-level fields only,
 so it can't reach inside `trainer` to change the town.
 
-## Step 5: Put the cards in a box
+## Step 5: Put the Cards in a Box
 
 Everything so far lives in memory, so it all vanishes when the program
 stops. To keep it, `save` writes each document as one line of JSON, and
@@ -281,7 +281,7 @@ The nested trainer box survives the trip, because JSON can hold
 dictionaries inside dictionaries just as Python can. MongoDB itself
 stores documents in BSON, a binary cousin of JSON.
 
-## The whole program
+## The Whole Program
 
 Here's everything together, with a small `names` helper for printing and
 a demo at the bottom. It files the five cards, asks some questions,
@@ -419,7 +419,7 @@ loaded folder still knew everything, including Charmeleon's new power of
 64, which is why Charmeleon no longer shows up in the 50 to 60 search.
 Squirtle got `cards-6`, so the counter carried on from where it left off.
 
-## Make it better
+## Make It Better
 
 Your database works, but it has gaps. PyDocDB shows one way to fill each
 of them:

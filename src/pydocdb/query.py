@@ -146,7 +146,7 @@ def _match_and(doc: Document, conditions: Any) -> bool:
 def _match_or(doc: Document, conditions: Any) -> bool:
     """Match a $or condition -- AT LEAST ONE sub-condition must be true.
 
-    Like saying: "The book can be about science OR about math."
+    Like saying: "The book can be about science OR about maths."
     At least one condition must be satisfied.
 
     Args:
