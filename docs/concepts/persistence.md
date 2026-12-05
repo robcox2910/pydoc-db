@@ -25,6 +25,14 @@ save_collection(students, "students.json")
 # Load it back later
 students = load_collection("students.json")
 print(len(students))  # 2 -- all your data is back!
+print(students.find({}, projection={"_id": 0}))
+```
+
+Output:
+
+```
+2
+[{'name': 'Alice', 'age': 14}, {'name': 'Bob', 'age': 13}]
 ```
 
 ## What Gets Saved?
@@ -36,6 +44,25 @@ print(len(students))  # 2 -- all your data is back!
 ## File Format
 
 Collections are saved as JSON files, which are human-readable. You can even open them in a text editor to see your data!
+
+Here is the file for a collection with one document and an index on
+`name`:
+
+```json
+{
+  "name": "students",
+  "documents": [
+    {
+      "name": "Alice",
+      "age": 14,
+      "_id": "96facf8e-02a0-4b02-83bb-1aa3d650c4df"
+    }
+  ],
+  "indexes": [
+    "name"
+  ]
+}
+```
 
 ## Saving Safely
 
@@ -56,3 +83,7 @@ half of each. Redis uses the same trick when it saves its snapshot files.
 Databases like SQLite and PostgreSQL use a different safety net: a journal
 or write-ahead log, which lets them recover cleanly after a crash.
 The code lives in `atomic.py`.
+
+## Next Up
+
+Head to [Aggregation](aggregation.md) to group and summarise your documents.

@@ -34,7 +34,7 @@ doc.get("missing", 0)  # 0 (custom default)
 doc.get_nested("address.city")  # "Paris"
 
 # Get all data as a dictionary
-doc.to_dict()  # {"_id": "...", "name": "Alice", "age": 14, "address": {"city": "Paris"}}
+doc.to_dict()  # {"name": "Alice", "age": 14, "address": {"city": "Paris"}, "_id": "..."}
 ```
 
 ## Key Points
@@ -43,3 +43,9 @@ doc.to_dict()  # {"_id": "...", "name": "Alice", "age": 14, "address": {"city": 
 - Documents can have any fields -- no fixed schema required
 - Nested fields can be accessed using dot notation
 - `to_dict()` returns a copy, so modifying it won't change the original
+
+## Next Up
+
+One card on its own isn't much of a collection. Head to
+[Collections](collections.md) to put documents in a folder and add, find,
+change and remove them.

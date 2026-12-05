@@ -12,6 +12,8 @@ Database indexes work the same way. Without an index, finding all students named
 ## Creating an Index
 
 ```python
+from pydocdb import Collection
+
 students = Collection("students")
 students.insert_many([
     {"name": "Alice", "age": 14},
@@ -20,8 +22,16 @@ students.insert_many([
 ])
 
 # Create an index on the "name" field
-students.create_index("name")
+print(students.create_index("name"))
 ```
+
+Output:
+
+```
+Index(field='name', unique_values=2, documents=3)
+```
+
+Three documents, but only two different names, because Alice appears twice.
 
 `create_index` also hands back a snapshot of the new index, so you can peek at
 it. Like every card the collection hands out, it is a copy: changing it never
@@ -49,6 +59,8 @@ is a great exercise to try yourself!
 
 ## Managing Indexes
 
+This carries on from the example above.
+
 ```python
 # List all indexes
 students.list_indexes()  # ["name"]
@@ -56,3 +68,8 @@ students.list_indexes()  # ["name"]
 # Remove an index
 students.drop_index("name")
 ```
+
+## Next Up
+
+Head to [Persistence](persistence.md) to save a collection to disk and load
+it back.

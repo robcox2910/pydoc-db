@@ -20,6 +20,11 @@ In a spreadsheet (like a SQL database), every row MUST have the same columns. Bu
 
 PyDocDB is an **educational document store** -- a database that stores JSON-like documents without requiring a fixed schema. It's inspired by real-world databases like MongoDB.
 
+A few words you'll meet along the way:
+
+- **JSON** (JavaScript Object Notation) is a common way to write data as text, with names and values in curly brackets, like `{"name": "Alice", "age": 14}`. A Python dictionary looks almost the same.
+- A **schema** is a fixed list of the fields every record must have. A document store doesn't need one.
+
 ## Core Concepts
 
 1. **[Documents](concepts/documents.md)** -- Individual records (like index cards)
@@ -53,11 +58,21 @@ students.insert_one({"name": "Bob", "age": 13, "hobby": "chess"})
 
 # Find documents (like searching through the folder)
 teenagers = students.find({"age": {"$gte": 13}})
+print([student["name"] for student in teenagers])
 ```
 
-## Build one yourself
+Output:
+
+```
+['Alice', 'Bob']
+```
+
+## Let's Start!
 
 Want to see how it works inside first? The
 [step-by-step tutorial](tutorial.md) has you write a tiny document database,
 with query documents, dotted paths, updates and saving to a file, in about
 70 lines of plain Python.
+
+Or head to [Documents](concepts/documents.md) to meet the first piece, then
+follow the "Next Up" link at the bottom of each page.
