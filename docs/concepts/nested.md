@@ -39,6 +39,8 @@ students.find({
 Dot notation works at any depth:
 
 ```python
+from pydocdb import Document
+
 doc = Document({
     "school": {
         "address": {
