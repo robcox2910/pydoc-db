@@ -10,11 +10,14 @@ You can either:
 - **Exclude** specific fields (like "show me everything except the password")
 
 The ``_id`` field is always included by default (unless you explicitly exclude it).
+One projection can't do both: mixing 1s and 0s raises ``InvalidProjectionError``,
+just like MongoDB. ``_id`` is the exception and may be 0 or 1 in either mode.
 """
 
 from pydocdb.document import DocumentData, extract_field
+from pydocdb.errors import InvalidProjectionError
 
-__all__ = ["EXCLUDE", "INCLUDE", "apply_projection", "extract_field"]
+__all__ = ["EXCLUDE", "INCLUDE", "apply_projection", "check_projection", "extract_field"]
 
 # Projection values: 1 means include, 0 means exclude
 INCLUDE: int = 1
@@ -37,16 +40,43 @@ def apply_projection(
     Returns:
         A new dictionary with only the requested fields.
 
+    Raises:
+        InvalidProjectionError: If the projection mixes 1s and 0s.
+
     """
     if not projection:
         return dict(doc_data)
 
-    # Determine if this is an inclusion or exclusion projection
-    projection_values = {v for k, v in projection.items() if k != "_id"}
-
-    if INCLUDE in projection_values:
+    if check_projection(projection) == INCLUDE:
         return _apply_inclusion(doc_data, projection)
     return _apply_exclusion(doc_data, projection)
+
+
+def check_projection(projection: dict[str, int]) -> int:
+    """Return the projection's mode, INCLUDE or EXCLUDE, refusing a mix of both.
+
+    ``_id`` doesn't count: it may be switched off in include mode (or on in
+    exclude mode), just as MongoDB allows.
+
+    Args:
+        projection: A dict mapping field names to 1 (include) or 0 (exclude).
+
+    Returns:
+        INCLUDE if any field (other than ``_id``) is 1, otherwise EXCLUDE.
+
+    Raises:
+        InvalidProjectionError: If some fields are 1 and others are 0.
+
+    """
+    included = [field for field, value in projection.items() if field != "_id" and value == INCLUDE]
+    excluded = [field for field, value in projection.items() if field != "_id" and value == EXCLUDE]
+    if included and excluded:
+        msg = (
+            f"Cannot mix include (1) and exclude (0) in one projection: "
+            f"{excluded[0]!r} is 0 but {included[0]!r} is 1 (only '_id' may differ)"
+        )
+        raise InvalidProjectionError(msg)
+    return INCLUDE if included else EXCLUDE
 
 
 def _apply_inclusion(

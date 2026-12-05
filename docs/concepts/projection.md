@@ -46,11 +46,44 @@ Output (your `_id` will be a different random code):
 [{'name': 'Alice'}, {'name': 'Bob'}]
 ```
 
+## One Mode at a Time
+
+A projection is either a list of fields to show or a list of fields to
+hide. Asking for both at once makes no sense ("show me only the name, and
+hide the password" leaves PyDocDB guessing about every other field), so
+PyDocDB stops with an `InvalidProjectionError`, the same way MongoDB
+does. `_id` is the one field you may switch off (or on) in either mode.
+
+```python
+from pydocdb import Collection, InvalidProjectionError
+
+students = Collection("students")
+students.insert_one({"name": "Alice", "age": 14, "password": "pikachu"})
+
+try:
+    students.find({}, projection={"name": 1, "password": 0})
+except InvalidProjectionError as err:
+    print(err)
+
+# _id: 0 alongside 1s is fine
+print(students.find({}, projection={"name": 1, "_id": 0}))
+```
+
+Output:
+
+```
+Cannot mix include (1) and exclude (0) in one projection: 'password' is 0 but 'name' is 1 (only '_id' may differ)
+[{'name': 'Alice'}]
+```
+
+`InvalidProjectionError` is a kind of `InvalidQueryError`, so code that
+already catches bad queries catches this too.
+
 ## Rules
 
-1. Use either 1s (include) or 0s (exclude) in one projection, not both
-   (`_id` is the exception). If you do mix them, PyDocDB uses include mode
-   and ignores the 0s.
+1. Use either 1s (include) or 0s (exclude) in one projection, not both.
+   `_id` is the exception. Mixing them raises `InvalidProjectionError`,
+   even if no documents match.
 2. An empty projection `{}` returns all fields
 3. `_id` is included by default in include mode
 
