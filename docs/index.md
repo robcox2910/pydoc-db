@@ -54,3 +54,10 @@ students.insert_one({"name": "Bob", "age": 13, "hobby": "chess"})
 # Find documents (like searching through the folder)
 teenagers = students.find({"age": {"$gte": 13}})
 ```
+
+## Build one yourself
+
+Want to see how it works inside first? The
+[step-by-step tutorial](tutorial.md) has you write a tiny document database,
+with query documents, dotted paths, updates and saving to a file, in about
+70 lines of plain Python.
