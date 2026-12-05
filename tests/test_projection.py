@@ -1,5 +1,8 @@
 """Tests for field projection."""
 
+import pytest
+
+from pydocdb import Collection, InvalidProjectionError, InvalidQueryError
 from pydocdb.projection import EXCLUDE, INCLUDE, apply_projection, extract_field
 
 
@@ -91,3 +94,41 @@ class TestExtractField:
         """Verify a non-dict intermediate returns None."""
         data = {"name": "Alice"}
         assert extract_field(data, "name.first") is None
+
+
+class TestMixedProjection:
+    """Test that mixing include (1) and exclude (0) is refused, as in MongoDB."""
+
+    def test_mixed_raises(self) -> None:
+        """Verify a projection with both 1s and 0s raises a clear error."""
+        data = {"_id": "1", "name": "Alice", "password": "pikachu"}
+        with pytest.raises(InvalidProjectionError, match="'password'"):
+            apply_projection(data, {"name": INCLUDE, "password": EXCLUDE})
+
+    def test_error_is_an_invalid_query(self) -> None:
+        """Verify the error can be caught as an InvalidQueryError too."""
+        assert issubclass(InvalidProjectionError, InvalidQueryError)
+
+    def test_id_exclusion_with_includes_allowed(self) -> None:
+        """Verify ``_id: 0`` may sit alongside includes."""
+        data = {"_id": "1", "name": "Alice", "age": 14}
+        result = apply_projection(data, {"name": INCLUDE, "_id": EXCLUDE})
+        assert result == {"name": "Alice"}
+
+    def test_id_inclusion_with_excludes_allowed(self) -> None:
+        """Verify ``_id: 1`` may sit alongside excludes."""
+        data = {"_id": "1", "name": "Alice", "age": 14}
+        result = apply_projection(data, {"age": EXCLUDE, "_id": INCLUDE})
+        assert result == {"_id": "1", "name": "Alice"}
+
+    def test_find_raises_even_with_no_matches(self) -> None:
+        """Verify find refuses a mixed projection before looking at documents."""
+        col = Collection("empty")
+        with pytest.raises(InvalidProjectionError):
+            col.find({}, projection={"name": INCLUDE, "age": EXCLUDE})
+
+    def test_find_one_raises_even_with_no_matches(self) -> None:
+        """Verify find_one refuses a mixed projection before looking at documents."""
+        col = Collection("empty")
+        with pytest.raises(InvalidProjectionError):
+            col.find_one({}, projection={"name": INCLUDE, "age": EXCLUDE})

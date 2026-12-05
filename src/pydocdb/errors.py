@@ -41,6 +41,15 @@ class InvalidQueryError(PyDocDBError):
     """
 
 
+class InvalidProjectionError(InvalidQueryError):
+    """Raise when a projection mixes include (1) and exclude (0) fields.
+
+    Like telling the librarian "show me only the title" and "show me
+    everything except the price" in the same breath -- they can't do both,
+    so they ask you to pick one. ``_id`` is the one field allowed either way.
+    """
+
+
 class InvalidPipelineError(PyDocDBError):
     """Raise when an aggregation pipeline stage is invalid.
 

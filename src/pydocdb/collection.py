@@ -17,7 +17,7 @@ from typing import Any
 from pydocdb.document import Document, DocumentData
 from pydocdb.errors import DocumentNotFoundError, DuplicateKeyError
 from pydocdb.indexing import Index
-from pydocdb.projection import apply_projection
+from pydocdb.projection import apply_projection, check_projection
 from pydocdb.query import matches
 
 
@@ -122,7 +122,12 @@ class Collection:
         Returns:
             The matching document's data as a dict, or None if not found.
 
+        Raises:
+            InvalidProjectionError: If the projection mixes 1s and 0s.
+
         """
+        if projection:
+            check_projection(projection)
         query = query or {}
         for doc in self._candidate_documents(query):
             if matches(doc, query):
@@ -148,7 +153,12 @@ class Collection:
         Returns:
             A list of matching document data dicts.
 
+        Raises:
+            InvalidProjectionError: If the projection mixes 1s and 0s.
+
         """
+        if projection:
+            check_projection(projection)
         query = query or {}
         results: list[DocumentData] = []
         for doc in self._candidate_documents(query):
